@@ -1,0 +1,27 @@
+{
+  "name": "zilla-rush",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "testdb:start": "node scripts/db.mjs start",
+    "testdb:stop": "node scripts/db.mjs stop",
+    "db:migrate": "npm run migrate -w @zilla/api",
+    "build:core": "npm run build -w @zilla/game-core",
+    "dev": "npm run build:core && concurrently -n api,web -c yellow,green \"npm run dev -w @zilla/api\" \"npm run dev -w @zilla/web\"",
+    "build": "npm run build:core && npm run build -w @zilla/api && npm run build -w @zilla/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build:core && npm run test --workspaces --if-present",
+    "testdb:migrate": "node scripts/db.mjs migrate"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3"
+  }
+}

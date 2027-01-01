@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id        String      @id @default(uuid()) @db.Uuid
+  name      String      @db.VarChar(20)
+  skin      String      @default("classic") @db.VarChar(20)
+  best      Int         @default(0)
+  coins     Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  sessions  Session[]
+  runs      Run[]
+  ledger    CoinEntry[]
+}
+
+/// A signed-in device. Only a hash of the token is stored.
+model Session {
+  id         String   @id @default(uuid()) @db.Uuid
+  tokenHash  String   @unique @db.Char(64)
+  playerId   String   @db.Uuid
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+
+  @@index([playerId])
+}
+
+enum RunStatus {
+  ACTIVE
+  FINISHED
+  REJECTED
+}
+
+/// One game. The server picks the seed and checks the score by replaying the flaps.
+model Run {
+  id         String      @id @default(uuid()) @db.Uuid
+  playerId   String      @db.Uuid
+  player     Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  seed       Int
+  skin       String      @db.VarChar(20)
+  status     RunStatus   @default(ACTIVE)
+  revives    Int         @default(0)
+  score      Int?
+  coins      Int?
+  flaps      Int[]
+  startedAt  DateTime    @default(now())
+  finishedAt DateTime?
+  ledger     CoinEntry[]
+
+  @@index([playerId, startedAt])
+}
+
+enum CoinReason {
+  WELCOME
+  COLLECTED
+  REVIVE
+}
+
+/// Every coin change, so a balance can always be explained.
+model CoinEntry {
+  id        String     @id @default(uuid()) @db.Uuid
+  playerId  String     @db.Uuid
+  player    Player     @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  amount    Int
+  reason    CoinReason
+  runId     String?    @db.Uuid
+  run       Run?       @relation(fields: [runId], references: [id], onDelete: SetNull)
+  createdAt DateTime   @default(now())
+
+  @@index([playerId, createdAt])
+}
+
+/// Zilla Wars points per team per UTC day. A new day simply starts new rows.
+model TeamDay {
+  day    DateTime @db.Date
+  skin   String   @db.VarChar(20)
+  points Int      @default(0)
+
+  @@id([day, skin])
+}
+
+/// One player's Zilla Wars points for a UTC day.
+model PlayerDay {
+  day      DateTime @db.Date
+  playerId String   @db.Uuid
+  points   Int      @default(0)
+
+  @@id([day, playerId])
+}

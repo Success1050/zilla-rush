@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe6f2">
+<title>Zilla Rush</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" aria-label="Zilla Rush game. Tap or press space to flap."></canvas>
+  <div id="score" hidden>0</div>
+  <div id="hint" hidden>Tap to flap</div>
+
+  <section id="home" class="screen">
+    <div class="top"><button id="sound" class="pill" aria-label="Sound"></button><button class="pill coins" data-soon="The coin shop"><i class="coin"></i> <b data-coins></b> ＋</button></div>
+    <h1>Zilla Rush</h1>
+    <div class="best">🏆 Best <b data-best></b></div>
+    <div class="board">
+      <header><strong>⚔️ ZILLA WARS</strong><span id="reset"></span></header>
+      <ol id="teams"></ol>
+      <footer><span>Sample rivals</span><b id="today"></b></footer>
+    </div>
+    <button id="play" class="btn green big">▶ PLAY</button>
+    <button class="btn gold" data-web="premium">👑 Premium Subscription</button>
+    <div class="row"><button class="btn slate" data-soon="Play with Friends">👥 Friends</button><button class="btn blue" data-soon="Quick Match">⚡ Quick Match</button></div>
+    <div class="row"><button id="openSkins" class="btn purple">Skins</button><button class="btn amber" data-soon="The coin shop">Shop</button></div>
+  </section>
+
+  <section id="over" class="screen dim" hidden>
+    <div class="card" role="dialog" aria-label="Game over">
+      <h2>Game Over</h2>
+      <div class="row"><span class="chip">🚩 Score <b id="finalScore"></b></span><span class="chip">🏆 Best <b data-best></b></span></div>
+      <span id="teamPoints" class="chip team"></span>
+      <span class="chip"><i class="coin"></i> <b data-coins></b> Coins</span>
+      <button class="btn green wide" data-web="rewards">🎁 Gift Card Rewards</button>
+      <button id="revive" class="btn slate"></button>
+      <div class="row round"><button id="goHome" class="slate">🏠<small>HOME</small></button><button id="retry" class="green">↻<small>RETRY</small></button></div>
+    </div>
+  </section>
+
+  <section id="skins" class="screen dim" hidden>
+    <div class="card tall" role="dialog" aria-label="Skins">
+      <header class="bar"><h2>Skins</h2><button id="closeSkins" aria-label="Close">✕</button></header>
+      <div id="skinList"></div>
+    </div>
+  </section>
+  <div id="toast" role="status"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
